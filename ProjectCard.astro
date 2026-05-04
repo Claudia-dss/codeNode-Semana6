@@ -1,0 +1,57 @@
+---
+export interface Props {
+	titulo: string;
+	descripcion: string;
+	tecnologias: string[];
+	slug: string;
+}
+const { titulo, descripcion, tecnologias, slug} = Astro.props;
+---
+
+<article class= "misProyectos">
+        <h3>{titulo}</h3>
+        <p>{descripcion}</p>
+        <ul class= "tecnologias">
+            {tecnologias.map((tech) => 
+                <li class="tags">{tech}</li>
+            )}
+        </ul>
+		
+    <a href={`/proyectos/${slug}`} class="link-detalle">Ver más detalles</a>
+</article>
+
+<style>
+	.misProyectos {
+		background: rgba(255, 255, 255, 0.8);
+		border-radius: 12px;
+		padding: 20px;
+		border: 1px solid #e5e7eb;
+		box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+	}
+
+	.tecnologias {
+		display: flex;
+		gap: 10px;
+        flex-wrap: wrap;
+		list-style: none;
+		margin: 0;
+	}
+
+	.tags {
+		background: #f3cddd;
+		justify-content: center;
+		color: linear-gradient(14deg, #d83333 0%, #f041ff 100%);
+		padding: 8px;
+		margin-bottom: 10px;
+		border-radius: 6px;
+		font-size: 0.85em;
+		font-weight: bold;
+	}
+
+	.link-detalle {
+		color:  #bc52ee;
+		text-decoration: none;
+		font-weight: bold;
+		gap: 15px;
+	}
+</style>

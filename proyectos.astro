@@ -1,0 +1,63 @@
+---
+import {getProyectos} from '../lib/api';
+import ProjectCard from '../components/ProjectCard.astro';
+import Layout from '../layouts/Layout.astro';
+
+interface WordPressProject {
+	title: {
+		rendered: string;
+	};
+	excerpt: {
+		rendered: string;
+	};
+	slug: string;
+}
+
+const misProyectos = (await getProyectos()) as WordPressProject[];
+---
+
+<Layout>
+	<main class="contenedor-proyectos">
+		<h1>Mis Proyectos</h1>
+		<p>Aquí puedes ver algunos de mis trabajos.</p>
+		
+		<section class="grid-proyectos">
+			{misProyectos.length > 0 ? (misProyectos.map((proyecto) => (
+				<ProjectCard 
+				    titulo={proyecto.title?.rendered}
+					descripcion={proyecto.excerpt?.rendered}
+					slug={proyecto.slug}
+					tecnologias={[]}
+					/>
+				))
+		):(
+			<p>No se encontraron proyectos</p>
+		)}
+		</section>
+	</main>
+</Layout>
+
+<style>
+	#background {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		z-index: -1;
+		filter: blur(100px);
+	}
+
+	.contenedor-proyectos {
+		max-width: 800px;
+		margin: 0 auto;
+		text-align: center;
+		font-family: Inter, Roboto, ...;
+	}
+	.grid-proyectos {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: 20px;
+		margin-top: 30px;
+	}
+</style>

@@ -1,0 +1,235 @@
+---
+import Layout from '../layouts/Layout.astro';
+import background from '../assets/background.svg';
+import Proyectos from './proyectos.astro';
+---
+<Layout>
+<div id="container">
+	<img id="background" src={background.src} alt="" fetchpriority="high" />
+	<main>
+		<section id="hero">
+			<h1>
+				¡Hola! Soy <code>Ana Claudia dos Santos</code>
+			</h1>
+			<p>
+				Estudiante de DAW, desarrollo con IA y especializándome en backend. 
+			</p>
+			<section id="links">
+				<a href="https://www.linkedin.com/in/ana-claudia-dos-santos-423b73207" target="_blank" rel="noopener noreferrer"><img src="https://img.icons8.com/nolan/64/linkedin.png" alt="Linkedin" loading="lazy" class="socicon"/></a>
+                <a href="https://github.com/Claudia-dss" target="_blank" rel="noopener noreferrer"><img src="https://img.icons8.com/nolan/64/github.png" alt="Github" class="socicon"/></a>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=aclaudia.santosd@gmail.com&su=Oferta%20de%20trabajo" target="_blank" rel="noopener noreferrer"><img src="https://img.icons8.com/nolan/64/gmail.png" alt="Gmail" class="socicon"/></a>
+                <a href="https://wa.me/34672256184" target="_blank" rel="noopener noreferrer"><img src="https://img.icons8.com/nolan/64/whatsapp.png" alt="Whatsapp" class="socicon"/></a>
+			</section>
+		</section>
+	</main>
+
+	<section id="news" class="box">
+		<h2><strong>Lenguajes</strong></h2>
+		<div class="skills">
+            <img class="iconos_skills" src="https://img.icons8.com/nolan/64/html-5.png" alt="html-5"/>
+            <img class="iconos_skills" src="https://img.icons8.com/nolan/64/css3.png" alt="css3"/>
+            <img class="iconos_skills" width="64" height="64" src="https://img.icons8.com/nolan/64/javascript-logo.png" alt="javascript-logo"/>
+            <img class="iconos_skills" src="https://img.icons8.com/nolan/64/java-coffee-cup-logo.png" alt="java-coffee-cup-logo"/>
+            <img class="iconos_skills" src="https://img.icons8.com/nolan/64/mysql.png" alt="mysql"/>
+        </div>
+	</section>
+	<section id="news" class="box">
+		<h2><strong>Herramientas</strong></h2>
+		<div class="skills">
+			<img class="iconos_skills" width="64" height="64" src="https://img.icons8.com/nolan/64/visual-studio.png" alt="visual-studio"/>
+			<img class="iconos_skills" width="64" height="64" src="https://img.icons8.com/nolan/64/wordpress.png" alt="wordpress"/>
+			<img class="iconos_skills" width="64" height="64" src="https://img.icons8.com/nolan/64/github.png" alt="github"/>
+            <img class="iconos_skills" width="64" height="64" src="https://img.icons8.com/nolan/64/git.png" alt="git"/>
+            <img class="iconos_skills" width="64" height="64" src="https://img.icons8.com/nolan/64/chatgpt.png" alt="IA"/>
+            <img class="iconos_skills" width="64" height="64" src="/src/assets/xampp.png" alt="xampp"/>
+        </div>
+	</section>
+	<Proyectos>
+		
+	</Proyectos>
+</div>
+</Layout>
+
+<style>
+	#background {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		z-index: -1;
+		filter: blur(100px);
+	}
+
+	#container {
+		font-family: Inter, Roboto, ...;
+		min-height: 100%; 
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center; 
+		gap: 40px;
+	}
+
+	main {
+		display: flex;
+		justify-content: center;
+	}
+
+	#hero {
+		display: flex;
+		align-items: center;
+		flex-direction: column;
+		padding: 10px;
+	}
+
+	h1 {
+		font-size: 22px;
+		margin-top: 0.25em;
+	}
+
+	.skills{
+		display:flex;
+		flex-wrap:wrap;
+		align-items: center;
+		justify-content: center;
+		padding: 10px;
+	}
+
+	#links {
+		display: flex;
+		gap: 10px;
+		margin-top: 40px;
+		margin-left: 40px;
+	}
+
+	#links a {
+		display: flex;
+		align-items: center;
+		padding: 10px 12px;
+		color: #111827;
+		text-decoration: none;
+		transition: color 0.2s;
+	}
+
+	#links a:hover {
+		color: rgb(78, 80, 86);
+	}
+
+	#links a svg {
+		height: 1em;
+		margin-left: 8px;
+	}
+
+	#links a.button {
+		color: white;
+		background: linear-gradient(83.21deg, #3245ff 0%, #bc52ee 100%);
+		box-shadow:
+			inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+			inset 0 -2px 0 rgba(0, 0, 0, 0.24);
+		border-radius: 10px;
+	}
+
+	#links a.button:hover {
+		color: rgb(230, 230, 230);
+		box-shadow: none;
+	}
+
+	pre {
+		font-family:
+			ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono',
+			monospace;
+		font-weight: normal;
+		background: linear-gradient(14deg, #d83333 0%, #f041ff 100%);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		background-clip: text;
+		margin: 0;
+	}
+
+	h2 {
+		margin: 0 0 1em;
+		font-weight: normal;
+		color: #111827;
+		font-size: 20px;
+		text-align: center;
+	}
+
+	p {
+		color: #4b5563;
+		font-size: 16px;
+		line-height: 24px;
+		letter-spacing: -0.006em;
+		margin: 0;
+	}
+
+	code {
+		display: inline-block;
+		background:
+			linear-gradient(66.77deg, #f3cddd 0%, #f5cee7 100%) padding-box,
+			linear-gradient(155deg, #d83333 0%, #f041ff 18%, #f5cee7 45%) border-box;
+		border-radius: 8px;
+		border: 1px solid transparent;
+		padding: 6px 8px;
+	}
+
+	.box {
+		padding: 10px;
+		margin-left: auto;
+    	margin-right: auto;
+		background: rgba(255, 255, 255, 1);
+		border-radius: 16px;
+		border: 1px solid white;
+	}
+
+	#news {
+		position:relative;
+		max-width: 300px;
+		width: 90%;
+		padding:30px;
+		text-decoration: none;
+		transition: background 0.2s;
+		backdrop-filter: blur(50px);
+	}
+
+	#news:hover {
+		background: rgba(255, 255, 255, 0.55);
+	}
+
+	@media screen and (max-height: 368px) {
+		#news {
+			display: none;
+		}
+	}
+
+	@media screen and (max-width: 768px) {
+		#container {
+			display: flex;
+			flex-direction: column;
+		}
+
+		#hero {
+			display: block;
+			padding-top: 10%;
+		}
+
+		#links {
+			flex-wrap: wrap;
+		}
+
+		#links a.button {
+			padding: 14px 18px;
+		}
+
+		#news {
+			right: 16px;
+			left: 16px;
+			bottom: 2.5rem;
+			max-width: 100%;
+		}
+
+		h1 {
+			line-height: 1.5;
+		}
+	}
+</style>
