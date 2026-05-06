@@ -2,10 +2,12 @@
 export interface Props {
 	titulo: string;
 	descripcion: string;
-	tecnologias: string[];
 	slug: string;
+	tecnologias: string[];
+	fecha: Date;
+	url: string;
 }
-const { titulo, descripcion, tecnologias, slug} = Astro.props;
+const { titulo, descripcion, slug, tecnologias, fecha, url} = Astro.props;
 ---
 
 <article class= "misProyectos">
@@ -16,6 +18,9 @@ const { titulo, descripcion, tecnologias, slug} = Astro.props;
                 <li class="tags">{tech}</li>
             )}
         </ul>
+		<p>{fecha}</p>
+		<p>{url}</p>
+
 		
     <a href={`/proyectos/${slug}`} class="link-detalle">Ver más detalles</a>
 </article>

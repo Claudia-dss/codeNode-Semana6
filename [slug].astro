@@ -17,23 +17,26 @@ export async function getStaticPaths() {
 }
 
 const { proyecto } = Astro.props as {proyecto: any};
+const nombresTecnologias = proyecto.acf?.tecnologias?.map((t: { name: any; }) => t.name) || [];
 ---
 
 <Layout>
 <div id="container">
 	<img id="background" src={background.src} alt="" fetchpriority="high" />
 	<main class="detalle">
-		<a href="../src/pages/index.astro" class="back-link"> Volver a la página principal</a>
+		<a href="http://localhost:4321" class="back-link"> Volver a la página principal</a>
 		
 		<h1>{proyecto.title.rendered}</h1>
 		<div class="desc" set:html={proyecto.content.rendered}/><br>
 		
 		<h3>Stack utilizado:</h3>
 		<ul>
-			{proyecto.tecnologias?.map((tech: unknown) => (
-				<li>{tech}</li>
-			))}
+			{nombresTecnologias}
 		</ul><br>
+
+		<p>{proyecto.acf?.fecha}</p><br>
+
+		<h3>{proyecto.acf?.url}</h3><br>
 
 		<h3>Imágenes del proyecto:</h3>
 		<img/>

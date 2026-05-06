@@ -3,14 +3,18 @@ import {getProyectos} from '../lib/api';
 import ProjectCard from '../components/ProjectCard.astro';
 import Layout from '../layouts/Layout.astro';
 
+//lo que se verá en los proyectos al pinchar en ellos 
 interface WordPressProject {
-	title: {
-		rendered: string;
+	title: {rendered: string;
 	};
-	excerpt: {
-		rendered: string;
+	excerpt: {rendered: string;
 	};
 	slug: string;
+	acf?: {
+		tecnologias: {name: string}[];
+		fecha: string;
+		url: string;
+	};
 }
 
 const misProyectos = (await getProyectos()) as WordPressProject[];
@@ -22,14 +26,17 @@ const misProyectos = (await getProyectos()) as WordPressProject[];
 		<p>Aquí puedes ver algunos de mis trabajos.</p>
 		
 		<section class="grid-proyectos">
-			{misProyectos.length > 0 ? (misProyectos.map((proyecto) => (
+			{misProyectos.length > 0 ? (misProyectos.map((proyecto) => {
+				const nombresTecnologias = proyecto.acf?.tecnologias?.map((t) => t.name) || []; //extrae solo el nombre y crea una lista limpia.
+
+				return (
 				<ProjectCard 
 				    titulo={proyecto.title?.rendered}
 					descripcion={proyecto.excerpt?.rendered}
 					slug={proyecto.slug}
-					tecnologias={[]}
+					tecnologias={nombresTecnologias}
 					/>
-				))
+				)})
 		):(
 			<p>No se encontraron proyectos</p>
 		)}
@@ -55,7 +62,7 @@ const misProyectos = (await getProyectos()) as WordPressProject[];
 		font-family: Inter, Roboto, ...;
 	}
 	.grid-proyectos {
-		display: grid;
+		display: flex;
 		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 		gap: 20px;
 		margin-top: 30px;
